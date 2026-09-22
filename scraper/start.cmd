@@ -1,0 +1,1 @@
+taskkill /IM chrome.exe /F 2>nul & start "" chrome.exe --remote-debugging-port=9222 --profile-directory="Default" & ping 127.0.0.1 -n 4 >nul & node ./groups.js
