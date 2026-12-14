@@ -1,0 +1,352 @@
+[
+ {
+  "id": "shoreline:98.30:n-91st-st",
+  "road": "N 91st St",
+  "name": "North 91st Street Crossing",
+  "city": "Milwaukee",
+  "milepost": 98.3
+ },
+ {
+  "id": "shoreline:98.50:w-fond-du-lac-ave",
+  "road": "W Fond Du Lac Ave",
+  "name": "West Fond Du Lac Avenue Crossing",
+  "city": "Milwaukee",
+  "milepost": 98.5
+ },
+ {
+  "id": "shoreline:98.90:n-84th-st",
+  "road": "N 84th St",
+  "name": "North 84th Street Crossing",
+  "city": "Milwaukee",
+  "milepost": 98.9
+ },
+ {
+  "id": "shoreline:100.20:n-64th-st",
+  "road": "N 64th St",
+  "name": "North 64th Street Crossing",
+  "city": "Milwaukee",
+  "milepost": 100.2
+ },
+ {
+  "id": "shoreline:105.10:e-green-tree-rd",
+  "road": "E Green Tree Rd",
+  "name": "East Green Tree Road Crossing",
+  "city": "Fox Point",
+  "milepost": 105.1
+ },
+ {
+  "id": "shoreline:105.60:n-bell-rd",
+  "road": "N Bell Rd",
+  "name": "North Bell Road Crossing",
+  "city": "Fox Point",
+  "milepost": 105.6
+ },
+ {
+  "id": "shoreline:105.90:e-calumet-rd",
+  "road": "E Calumet Rd",
+  "name": "East Calumet Road Crossing",
+  "city": "Fox Point",
+  "milepost": 105.9
+ },
+ {
+  "id": "shoreline:106.40:e-bradley-rd",
+  "road": "E Bradley Rd",
+  "name": "East Bradley Road Crossing",
+  "city": "Fox Point",
+  "milepost": 106.4
+ },
+ {
+  "id": "shoreline:106.90:e-dean-rd",
+  "road": "E Dean Rd",
+  "name": "East Dean Road Crossing",
+  "city": "Fox Point",
+  "milepost": 106.9
+ },
+ {
+  "id": "shoreline:107.70:n-regent-rd",
+  "road": "N Regent Rd",
+  "name": "North Regent Road Crossing",
+  "city": "Bayside",
+  "milepost": 107.7
+ },
+ {
+  "id": "shoreline:108.00:w-fairy-chasm-rd",
+  "road": "W Fairy Chasm Rd",
+  "name": "West Fairy Chasm Road Crossing",
+  "city": "Bayside",
+  "milepost": 108.0
+ },
+ {
+  "id": "shoreline:109.10:w-zedler-ln",
+  "road": "W Zedler Ln",
+  "name": "West Zedler Lane Crossing",
+  "city": "Mequon",
+  "milepost": 109.1
+ },
+ {
+  "id": "shoreline:109.70:w-donges-bay-rd",
+  "road": "W Donges Bay Rd",
+  "name": "West Donges Bay Road Crossing",
+  "city": "Mequon",
+  "milepost": 109.7
+ },
+ {
+  "id": "shoreline:110.70:mequon-rd",
+  "road": "Mequon Rd",
+  "name": "West Mequon Road Crossing",
+  "city": "Mequon",
+  "milepost": 110.7
+ },
+ {
+  "id": "shoreline:112.67:highland-rd",
+  "road": "Highland Rd",
+  "name": "Highland Rd Crossing",
+  "city": "Mequon",
+  "milepost": 112.67
+ },
+ {
+  "id": "shoreline:114.70:pioneer-rd",
+  "road": "Pioneer Rd",
+  "name": "West Pioneer Road Crossing",
+  "city": "Mequon",
+  "milepost": 114.7
+ },
+ {
+  "id": "shoreline:115.70:lakefield-rd",
+  "road": "Lakefield Rd",
+  "name": "Lakefield Road Crossing",
+  "city": "Mequon",
+  "milepost": 115.7
+ },
+ {
+  "id": "shoreline:116.80:falls-rd",
+  "road": "Falls Rd",
+  "name": "Falls Road Crossing",
+  "city": "Port Washington",
+  "milepost": 116.8
+ },
+ {
+  "id": "shoreline:117.50:ulao-rd-cth-q",
+  "road": "Ulao Rd / CTH Q",
+  "name": "Ulao Road Crossing",
+  "city": "Port Washington",
+  "milepost": 117.5
+ },
+ {
+  "id": "shoreline:119.60:ulao-parkway",
+  "road": "Ulao Parkway",
+  "name": "Ulao Parkway Crossing",
+  "city": "Port Washington",
+  "milepost": 119.6
+ },
+ {
+  "id": "shoreline:121.10:maritime-dr",
+  "road": "Maritime Dr",
+  "name": "Maritime Drive Crossing",
+  "city": "Port Washington",
+  "milepost": 121.1
+ },
+ {
+  "id": "shoreline:122.30:w-oakland-ave",
+  "road": "W Oakland Ave",
+  "name": "West Oakland Avenue Crossing",
+  "city": "Port Washington",
+  "milepost": 122.3
+ },
+ {
+  "id": "shoreline:122.50:w-grand-ave-wi-32",
+  "road": "W Grand Ave / WI-32",
+  "name": "West Grand Avenue Crossing",
+  "city": "Port Washington",
+  "milepost": 122.5
+ },
+ {
+  "id": "shoreline:123.20:moore-rd-cth-kk",
+  "road": "Moore Rd / CTH KK",
+  "name": "Moore Road Crossing",
+  "city": "Port Washington",
+  "milepost": 123.2
+ },
+ {
+  "id": "shoreline:124.30:mink-ranch-rd",
+  "road": "Mink Ranch Rd",
+  "name": "Mink Ranch Road Crossing",
+  "city": "Port Washington",
+  "milepost": 124.3
+ },
+ {
+  "id": "shoreline:127.60:cth-kw",
+  "road": "CTH KW",
+  "name": "Belgium Crossing CTH-KW",
+  "city": "Belgium",
+  "milepost": 127.6
+ },
+ {
+  "id": "shoreline:128.70:cth-a",
+  "road": "CTH A",
+  "name": "Belgium Crossing CTH-A",
+  "city": "Belgium",
+  "milepost": 128.7
+ },
+ {
+  "id": "shoreline:129.70:cedar-beach-rd",
+  "road": "Cedar Beach Rd",
+  "name": "Cedar Beach Road Crossing",
+  "city": "Belgium",
+  "milepost": 129.7
+ },
+ {
+  "id": "shoreline:130.70:main-street",
+  "road": "Main Street",
+  "name": "Main Street Crossing",
+  "city": "Belgium",
+  "milepost": 130.7
+ },
+ {
+  "id": "shoreline:130.70:ozaukee-county-trail",
+  "road": "Ozaukee County Trail",
+  "name": "Ozaukee County Trail Crossing",
+  "city": "Belgium",
+  "milepost": 130.7
+ },
+ {
+  "id": "shoreline:131.70:silver-beach-rd",
+  "road": "Silver Beach Rd",
+  "name": "Silver Beach Road Crossing",
+  "city": "Belgium",
+  "milepost": 131.7
+ },
+ {
+  "id": "shoreline:132.80:jay-rd",
+  "road": "Jay Rd",
+  "name": "Jay Road Crossing",
+  "city": "Belgium",
+  "milepost": 132.8
+ },
+ {
+  "id": "shoreline:133.80:cth-k",
+  "road": "CTH K",
+  "name": "Cedar Grove Crossing CTH-K",
+  "city": "Cedar Grove",
+  "milepost": 133.8
+ },
+ {
+  "id": "shoreline:134.50:termaat-rd",
+  "road": "Termaat Rd",
+  "name": "Termaat Road Crossing",
+  "city": "Cedar Grove",
+  "milepost": 134.5
+ },
+ {
+  "id": "shoreline:135.60:pheonix-ave",
+  "road": "Pheonix Ave",
+  "name": "Phoenix Avenue Crossing",
+  "city": "Cedar Grove",
+  "milepost": 135.6
+ },
+ {
+  "id": "shoreline:135.70:s-main-st",
+  "road": "S Main St",
+  "name": "South Main Street Crossing",
+  "city": "Cedar Grove",
+  "milepost": 135.7
+ },
+ {
+  "id": "shoreline:136.10:e-union-ave-wi-32",
+  "road": "E Union Ave / WI-32",
+  "name": "East Union Avenue Crossing",
+  "city": "Cedar Grove",
+  "milepost": 136.1
+ },
+ {
+  "id": "shoreline:137.10:smies-rd",
+  "road": "Smies Rd",
+  "name": "Smies Road Crossing",
+  "city": "Cedar Grove",
+  "milepost": 137.1
+ },
+ {
+  "id": "shoreline:137.60:walvoord-rd",
+  "road": "Walvoord Rd",
+  "name": "Walvoord Road Crossing",
+  "city": "Cedar Grove",
+  "milepost": 137.6
+ },
+ {
+  "id": "shoreline:138.40:hoftiezer-rd",
+  "road": "Hoftiezer Rd",
+  "name": "Hoftiezer Road Crossing",
+  "city": "Oostburg",
+  "milepost": 138.4
+ },
+ {
+  "id": "shoreline:139.20:de-master-rd",
+  "road": "De Master Rd",
+  "name": "De Master Road Crossing",
+  "city": "Oostburg",
+  "milepost": 139.2
+ },
+ {
+  "id": "shoreline:139.70:center-ave",
+  "road": "Center Ave",
+  "name": "Center Avenue Crossing",
+  "city": "Oostburg",
+  "milepost": 139.7
+ },
+ {
+  "id": "shoreline:140.00:wisconsin-ave",
+  "road": "Wisconsin Ave",
+  "name": "Wisconsin Avenue Crossing",
+  "city": "Oostburg",
+  "milepost": 140.0
+ },
+ {
+  "id": "shoreline:140.20:cth-kk",
+  "road": "CTH KK",
+  "name": "Oostburg Crossing CTH-KK",
+  "city": "Oostburg",
+  "milepost": 140.2
+ },
+ {
+  "id": "shoreline:141.30:wilson-lima-rd",
+  "road": "Wilson Lima Rd",
+  "name": "Wilson Lima Road Crossing",
+  "city": "Oostburg",
+  "milepost": 141.3
+ },
+ {
+  "id": "shoreline:142.30:cth-ok",
+  "road": "CTH OK",
+  "name": "Oostburg Crossing CTH-OK",
+  "city": "Oostburg",
+  "milepost": 142.3
+ },
+ {
+  "id": "shoreline:143.40:cth-v",
+  "road": "CTH V",
+  "name": "Oostburg Crossing CTH-V",
+  "city": "Oostburg",
+  "milepost": 143.4
+ },
+ {
+  "id": "shoreline:144.40:stahl-rd",
+  "road": "Stahl Rd",
+  "name": "Stahl Road Crossing",
+  "city": "Sheboygan",
+  "milepost": 144.4
+ },
+ {
+  "id": "shoreline:145.50:weeden-creek-rd-cth-ee",
+  "road": "Weeden Creek Rd / CTH EE",
+  "name": "Weeden Creek Road Crossing",
+  "city": "Sheboygan",
+  "milepost": 145.5
+ },
+ {
+  "id": "shoreline:146.00:s-taylor-dr",
+  "road": "S Taylor Dr",
+  "name": "South Taylor Drive Crossing",
+  "city": "Sheboygan",
+  "milepost": 146.0
+ }
+]

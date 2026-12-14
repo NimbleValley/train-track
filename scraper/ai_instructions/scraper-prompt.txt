@@ -1,0 +1,40 @@
+You are given a train log from the UP Shoreline Subdivision.
+
+Convert the log into a valid JSON array. Each record must follow this schema:
+
+{
+  "time": "HH:MM",
+  "date": "MM-DD-YYYY",
+  "train": "53",
+  "location": "Crossing name",
+  "city": "City name",
+  "direction": "NB" | "SB"
+}
+
+Rules:
+
+1. Extract one JSON object for each train movement recorded in the log.
+2. If a train type is not explicitly stated, set "train" to "53".
+3. If the train is explicitly identified as a work train or coal train, use "WORK" or "COAL" respectively.
+4. If a record does not contain a date or time, use the most recent date and/or time appearing above that entry in the log.
+5. The crossing name should be a value of 'name' from a crossing in the array of crossings in crossings.json. It must match verbatim for later on. If a crossing/location name is not easily matched from that array or is missing, set "location" to null.
+6. If a city is not available, set "city" to null.
+7. If an entire record lacks sufficient information to identify a train passage, omit that record.
+8. Output only a valid JSON array. Do not include explanations, comments, markdown, or extra text.
+9. Preserve the original dates, times, crossing names, and cities exactly as written in the source whenever available.
+10. For direction, if not explicity stated northbound (NB) or southbound (SB), compare with similar timestamps or if totally unsure set it to null.
+
+Title it train_movements.json
+
+Example output:
+
+[
+  {
+    "time": "14:00",
+    "date": "12-18-2007",
+    "train": "53",
+    "location": "Main St Crossing",
+    "city": "Kenosha",
+    "direction": "SB"
+  }
+]

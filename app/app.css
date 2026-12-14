@@ -7,9 +7,5 @@
 
 html,
 body {
-  @apply bg-yellow-50 dark:bg-yellow-950;
-
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-  }
+  @apply bg-yellow-50;
 }

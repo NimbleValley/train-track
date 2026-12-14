@@ -1,4 +1,4 @@
-import { TrainRouteOverview } from "~/train-route/train-route";
+import { TrainRouteOverview } from "~/train-routes/TrainRoute";
 import type { Route } from "./+types/home";
 
 export function meta({}: Route.MetaArgs) {

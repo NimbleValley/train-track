@@ -4,21 +4,33 @@ import { stdin as input, stdout as output } from 'node:process';
 
 import fs from 'fs';
 
+const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const days = ["1d", "2d", "3d", "4d", "5d", "6d"];
+
 var allTexts = [];
 
 async function scrapePage(page) {
     try {
         const newTexts = [];
 
-        const elements = await page.$$('div:not(:has(*))::-p-text(":"), p:not(:has(*))::-p-text(":"), strong:not(:has(*))::-p-text(":")');
+        const elements = await page.$$('div:not(:has(*))::-p-text(":"), a:not(:has(*)), p:not(:has(*))::-p-text(":"), strong:not(:has(*))::-p-text(":")');
 
-        // Example: Map over them to get their text content or do an action
         for (const element of elements) {
             const text = await page.evaluate(el => el.textContent, element);
+            const type = await page.evaluate(el => el.tagName, element);
+
 
             if (!allTexts.includes(text.trim())) {
-                allTexts.push(text.trim());
-                newTexts.push(text.trim());
+                if (type === 'A' && text.trim().length > 0) {
+                    if ((days.some(day => text.includes(day)) || months.some(month => text.includes(month)))) {
+                        allTexts.push(text.trim());
+                        newTexts.push(text.trim());
+                    }
+                }
+                else {
+                    allTexts.push(text.trim());
+                    newTexts.push(text.trim());
+                }
             }
         }
 
@@ -67,10 +79,10 @@ async function run() {
 
     let running = true;
     const scrapeLoop = async () => {
-        while (running) {
+        //while (running) {
             await scrapePage(page);
-            await new Promise(resolve => setTimeout(resolve, 2000));
-        }
+            //await new Promise(resolve => setTimeout(resolve, 2000));
+        //}
     };
 
     const loopPromise = scrapeLoop();

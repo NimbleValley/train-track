@@ -1,0 +1,23 @@
+Create a crossings.json file for the railroad route XXXXXXXXXXXXXXXXXXXXXXXX. This will use id xxxxxxxxxxxxxxxxx. Follow the format below:
+
+[
+ {
+  "id": "id_from_above:milepost:crossing-name-with-dashes",
+  "road": "Street Name Capitalized", //THIS SHOULD NOT INCLUDE THE WORD 'CROSSING'
+  "name": "Street Name Capitalied Crossing",
+  "city": "Capitalized-city",
+  "milepost": XX.X
+ },
+]
+
+EXAMPLE:
+
+[
+ {
+  "id": "shoreline:98.3:n-91st-st",
+  "road": "N 91st St",
+  "name": "North 91st Street Crossing",
+  "city": "Milwaukee",
+  "milepost": 98.3
+ },
+]

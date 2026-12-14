@@ -1,37 +1,80 @@
 import { NavLink } from "react-router";
-import logoDark from "./logo-dark.svg";
-import logoLight from "./logo-light.svg";
+import WAMX from "./WAMX.jpg";
+
+const routes = [
+  { to: "/route/UP_LBU53", name: "UP Shoreline Subdivision", train: "LBU53", color: "#F2B705" },
+  //{ to: "/route/WSOR_L243", name: "WSOR Plymouth Subdivision", train: "L243", color: "#d1524b" },
+];
 
 export function Welcome() {
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden pt-16 pb-4">
-      
 
 
-      <div className="relative z-10 flex flex-1 flex-col items-center gap-16 min-h-0">
-        <header className="flex flex-col items-center gap-9">
-          <div className="w-[500px] max-w-[100vw] p-4">
-            <img
-              src={logoLight}
-              alt="React Router"
-              className="block w-full dark:hidden"
-            />
-            <img
-              src={logoDark}
-              alt="React Router"
-              className="hidden w-full dark:block"
-            />
-          </div>
-        </header>
-        <div className="max-w-[500px] w-full space-y-6 px-4 flex flex-col items-center text-center">
-          <h1 className="text-3xl text-center"><span className="font-bold">Trains, tracked</span> by the community.</h1>
-          <NavLink to="/route/UP_LBU53" className="transition hover:scale-x-105 cursor-pointer bg-yellow-500/10 border-2 border-yellow-500 hover:bg-yellow-500 text-white font-bold py-2 px-4 rounded">
-            UP Shoreline Subdivision
-          </NavLink>
-          <NavLink to="/route/WSOR_L243" className="transition hover:scale-x-105 cursor-pointer bg-red-500/10 border-2 border-red-500 hover:bg-red-500 text-white font-bold py-2 px-4 rounded">
-            WSOR Plymouth Subdivision
-          </NavLink >
+
+      <div className="flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-12 py-8 lg:flex-row lg:gap-20 ">
+        <figure className="relative w-full max-w-md -rotate-2 bg-white p-3 pb-2 shadow-[0_18px_40px_-18px_rgba(31,42,46,0.45)] transition-transform duration-300 hover:rotate-0 motion-reduce:transition-none">
+          <span aria-hidden className="absolute -top-3 left-1/2 h-8 w-26 -translate-x-1/2 rotate-3 bg-[#F2B705]/50" />
+          <img src={WAMX} alt="WAMX train" className="h-auto w-full" />
+          <figcaption className="pt-2 text-center font-['Caveat',cursive] text-2xl">
+            WAMX 3848, caught trackside
+          </figcaption>
+        </figure>
+
+        <div className="w-full max-w-md select-none">
+          <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+            Trains, tracked by the community.
+          </h1>
+          <p className="mt-4 text-lg font-light text-[#56646B]">
+            Pick a route to see what's been moving.
+          </p>
+
+          <nav aria-label="Subdivisions" className="mt-8 space-y-3">
+            {routes.map((route) => (
+              <NavLink
+                key={route.to}
+                to={route.to}
+                className="h-20 group flex items-stretch overflow-hidden relative rounded-xl border border-[#1F2A2E]/15 bg-white transition duration-200 hover:ring hover:ring-3 hover:ring-gray-400 hover:ring-offset-2 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F2A2E] motion-reduce:transform-none"
+              >
+                <span
+                  aria-hidden
+                  className="w-0 h-full shrink-0 absolute transition-all duration-300 group-hover:w-full"
+                  style={{ backgroundColor: route.color }}
+                />
+                <span className="flex flex-1 flex-col px-5 py-4 z-10">
+                  <span className="text-xl font-bold">{route.name}</span>
+                  <span className="text-sm text-[#56646B]">Home of the {route.train}</span>
+                </span>
+              </NavLink>
+            ))}
+          </nav>
         </div>
+      </div>
+
+      <div className="select-none fixed select-none left-0 top-0 bottom-0 w-16 overflow-hidden flex items-center justify-center">
+        <div
+          className=" whitespace-nowrap text-4xl font-light text-center text-black"
+          style={{ writingMode: 'sideways-lr' }}
+        >
+          <h1 className="[word-spacing:0.5rem]">BUILT FOR TRACKING TRAINS || BUILT FOR TRACKING TRAINS || BUILT FOR TRACKING TRAINS || BUILT FOR TRACKING TRAINS || BUILT FOR TRACKING TRAINS || </h1>
+        </div>
+      </div>
+
+      <div className="fixed right-0 top-0 bottom-0 w-16 overflow-hidden flex items-center justify-center select-none">
+        <div
+          className=" whitespace-nowrap text-4xl font-light text-center text-black"
+          style={{ writingMode: 'vertical-rl' }}
+        >
+          <h1 className="[word-spacing:0.5rem]">BUILT FOR TRACKING TRAINS || BUILT FOR TRACKING TRAINS || BUILT FOR TRACKING TRAINS || BUILT FOR TRACKING TRAINS || BUILT FOR TRACKING TRAINS || </h1>
+        </div>
+      </div>
+
+      <div className="fixed bottom-1 w-full flex items-center justify-center gap-4">
+        <h2>Built by Mason McManus</h2>
+        <h1>||</h1>
+        <a href="https://github.com/NimbleValley/train-track" target="_blank" rel="noopener noreferrer" className=" text-blue-600 hover:underline">
+          GitHub
+        </a>
       </div>
     </main>
   );
