@@ -16,6 +16,12 @@ const clampPan = (
     };
 };
 
+const controlButton =
+    "flex h-10 w-10 cursor-pointer items-center justify-center text-xl text-black transition hover:bg-yellow-50 focus-visible:bg-amber-100 disabled:cursor-not-allowed disabled:text-gray-300 disabled:hover:bg-white";
+
+const DOT = { r: "2.2", fill: "#000000" };
+const ACTIVE_DOT = { r: "3.5", fill: "#fbbf24" };
+
 export default function InteractiveTrainMap({
     svgMarkup,
     crossings,
@@ -34,7 +40,7 @@ export default function InteractiveTrainMap({
         pan: { x: number; y: number };
     } | null>(null);
 
-    const crossingCoordinatesRef = useRef<{ x: number; y: number; crossing: CrossingType }[]>([]);
+    const crossingCoordinatesRef = useRef<{ x: number; y: number; crossing: CrossingType; circle: SVGCircleElement }[]>([]);
 
     const [hoveringCrossing, setHoveringCrossing] = useState<CrossingType | null>(null);
     const [mousePosition, setMousePosition] = useState<{ x: number; y: number } | null>(null);
@@ -122,9 +128,7 @@ export default function InteractiveTrainMap({
         crossingCoordinatesRef.current = [];
 
         const svgElement = containerRef.current?.querySelector("svg");
-        console.log(svgElement);
         const path = svgElement?.querySelector<SVGPathElement>("path");
-        console.log(path);
 
         if (!svgElement || !path) return;
 
@@ -134,10 +138,8 @@ export default function InteractiveTrainMap({
         );
 
         const totalLength = path.getTotalLength();
-        console.log("Total length of path:", totalLength);
-        const crossingCoordinates: { x: number; y: number; crossing: CrossingType }[] = [];
 
-        crossings.forEach((crossing) => {
+        crossingCoordinatesRef.current = crossings.map((crossing) => {
             const percent = crossing["track-percent"]; // Expected to be between 0 and 1
             const point = path.getPointAtLength(totalLength * percent);
 
@@ -146,23 +148,33 @@ export default function InteractiveTrainMap({
                 "circle",
             );
 
-            crossingCoordinates.push({ x: point.x, y: point.y, crossing });
-
             circle.setAttribute("cx", String(point.x));
             circle.setAttribute("cy", String(point.y));
-            circle.setAttribute("r", "2.0");
-            circle.setAttribute("fill", "#eb3c25");
+            circle.setAttribute("r", DOT.r);
+            circle.setAttribute("fill", DOT.fill);
+            circle.setAttribute("stroke", "#ffffff");
+            circle.setAttribute("stroke-width", "0.8");
             overlay.appendChild(circle);
+
+            return { x: point.x, y: point.y, crossing, circle };
         });
 
-        crossingCoordinatesRef.current = crossingCoordinates;
         svgElement.appendChild(overlay);
         return () => overlay.remove();
     }, [crossings, svgMarkup]);
 
+    // Highlight the hovered crossing in the same amber as the photo tape
+    useEffect(() => {
+        crossingCoordinatesRef.current.forEach(({ crossing, circle }) => {
+            const style = crossing === hoveringCrossing ? ACTIVE_DOT : DOT;
+            circle.setAttribute("r", style.r);
+            circle.setAttribute("fill", style.fill);
+        });
+    }, [hoveringCrossing, crossings, svgMarkup]);
+
     return (
         <div
-            className={`relative h-full w-full touch-none select-none overflow-hidden ${hoveringCrossing != null ? 'cursor-pointer' : ''} ${zoom > 1 ? (isPanning ? "cursor-grabbing" : "cursor-grab") : ""}`}
+            className={`relative h-full w-full touch-none select-none overflow-hidden ${zoom > 1 ? (isPanning ? "cursor-grabbing" : "cursor-grab") : ""} ${hoveringCrossing != null ? '!cursor-pointer' : ''}`}
             onClick={handleClick}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
@@ -175,13 +187,13 @@ export default function InteractiveTrainMap({
             }}
             ref={viewportRef}
         >
-            <div className="absolute right-3 top-3 z-10 flex flex-col gap-2">
+            <div className="absolute right-3 top-3 z-10 flex flex-col divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md">
                 <button
                     type="button"
                     aria-label="Zoom in"
                     onClick={() => setZoom((currentZoom) => Math.min(currentZoom + 0.5, 4))}
                     disabled={zoom >= 4}
-                    className="cursor-pointer rounded bg-white px-3 py-2 text-lg font-bold text-gray-900 shadow hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+                    className={controlButton}
                 >
                     +
                 </button>
@@ -190,7 +202,7 @@ export default function InteractiveTrainMap({
                     aria-label="Zoom out"
                     onClick={() => setZoom((currentZoom) => Math.max(currentZoom - 0.5, 1))}
                     disabled={zoom <= 1}
-                    className="cursor-pointer rounded bg-white px-3 py-2 text-lg font-bold text-gray-900 shadow hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+                    className={controlButton}
                 >
                     −
                 </button>
@@ -198,7 +210,7 @@ export default function InteractiveTrainMap({
                     type="button"
                     aria-label="Zoom to fit"
                     onClick={() => setZoom(1)}
-                    className="cursor-pointer rounded bg-white px-3 py-2 text-lg font-bold text-gray-900 shadow hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+                    className={controlButton}
                 >
                     ⌂
                 </button>
@@ -215,7 +227,7 @@ export default function InteractiveTrainMap({
             />
             {hoveringCrossing != null && mousePosition != null && (
                 <div
-                    className="pointer-events-none fixed z-10 rounded bg-white px-2 py-1 text-sm text-gray-900 shadow"
+                    className="pointer-events-none fixed z-50 rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-sm font-semibold text-black shadow-md"
                     style={{ left: mousePosition.x, top: mousePosition.y }}
                 >
                     {hoveringCrossing.name}

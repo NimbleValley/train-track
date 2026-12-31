@@ -1,50 +1,74 @@
 import { NavLink } from "react-router";
-import { UP_LBU53 } from "./UP_LBU53";
 import { TRAIN_ROUTES } from "./train-routes";
+import { useScrolledPast } from "~/utils/ScrollHook";
+
+const homeButton =
+  "rounded-xl border border-gray-200 bg-white px-4 py-2 font-semibold text-black transition hover:border-gray-400 hover:shadow-md";
 
 export function TrainRouteOverview({ lineId }: { lineId: string }) {
-  if (!TRAIN_ROUTES.find((route) => route.id === lineId)) {
+  // Hooks must run on every render, so this goes before any early return
+  const hasScrolled = useScrolledPast(50);
+  const route = TRAIN_ROUTES.find((r) => r.id === lineId);
+
+  if (!route) {
     return (
-      <main className="relative flex flex-col gap-10 min-h-screen items-center justify-center overflow-hidden pt-16 pb-4">
-
-        <h1 className="text-5xl font-semibold text-center">That's a unique train route! It does not exist on my website.</h1>
-        <h3 className="text-lg text-center">Make sure the url ends with a valid route. If this happened by mistake, let me know on <a href="https://github.com/NimbleValley/train-track/issues/new" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">GitHub</a>.</h3>
-        <NavLink to="/" className=" transition hover:scale-x-105 cursor-pointer bg-gray-500/10 border-2 border-gray-500 hover:bg-gray-500 text-black hover:text-white font-bold py-2 px-4 rounded">
-          Back Home
+      <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-yellow-50 px-6 text-center md:px-24">
+        <h1 className="max-w-2xl text-5xl font-bold leading-tight tracking-tight text-black">
+          That route isn’t on the map.
+        </h1>
+        <p className="max-w-md text-lg font-light text-gray-600">
+          Check that the URL ends with a valid route. If something’s broken, let me know on{" "}
+          <a
+            href="https://github.com/NimbleValley/train-track/issues/new"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-600 hover:underline"
+          >
+            GitHub
+          </a>
+          .
+        </p>
+        <NavLink to="/" className={homeButton}>
+          Back home
         </NavLink>
-
-
-        <div className="select-none fixed select-none left-0 top-0 bottom-0 w-16 overflow-hidden flex items-center justify-center">
-        <div
-          className=" whitespace-nowrap text-4xl font-light text-center text-black"
-          style={{ writingMode: 'sideways-lr' }}
-        >
-          <h1 className="[word-spacing:0.5rem]">ERROR || UNKNOWN TRAIN ROUTE || ERROR || UNKNOWN TRAIN ROUTE || ERROR || UNKNOWN TRAIN ROUTE || ERROR || UNKNOWN TRAIN ROUTE || ERROR || UNKNOWN TRAIN ROUTE ||</h1>
-        </div>
-      </div>
-
-      <div className="fixed right-0 top-0 bottom-0 w-16 overflow-hidden flex items-center justify-center select-none">
-        <div
-          className=" whitespace-nowrap text-4xl font-light text-center text-black"
-          style={{ writingMode: 'vertical-rl' }}
-        >
-          <h1 className="[word-spacing:0.5rem]">ERROR || UNKNOWN TRAIN ROUTE || ERROR || UNKNOWN TRAIN ROUTE || ERROR || UNKNOWN TRAIN ROUTE || ERROR || UNKNOWN TRAIN ROUTE || ERROR || UNKNOWN TRAIN ROUTE ||</h1>
-        </div>
-      </div>
-
-
       </main>
     );
   }
 
   return (
-    <main className="relative flex flex-col min-h-screen items-center justify-center overflow-hidden pt-16 pb-4">
+    <div className="min-h-screen bg-yellow-50 text-black">
 
-      <NavLink to="/" className="fixed z-1000 top-10 left-10 transition hover:scale-x-105 cursor-pointer bg-gray-500/10 border-2 border-gray-500 hover:bg-gray-500 text-black hover:text-white font-bold py-2 px-4 rounded">
-        Back Home
-      </NavLink>
+      <header
+        className={`fixed inset-x-0 top-0 z-30 flex h-24 items-center justify-center border-b px-4 transition duration-500 md:px-24 ${
+          hasScrolled ? "border-gray-200 bg-yellow-50/95 backdrop-blur" : "border-transparent"
+        }`}
+      >
+        <NavLink to="/" className={`absolute left-4 md:left-24 ${homeButton}`}>
+          Back home
+        </NavLink>
+        <span
+          className={`hidden text-2xl font-bold tracking-tight transition duration-500 sm:block ${
+            hasScrolled ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          {route.name}
+        </span>
+      </header>
 
-      {TRAIN_ROUTES.find((route) => route.id === lineId)?.element()}
-    </main>
+      <main className="px-4 pt-24 md:px-24">{route.element()}</main>
+
+      <footer className="flex justify-center gap-4 py-4">
+        <span>Built by Mason McManus</span>
+        <span aria-hidden="true">||</span>
+        <a
+          href="https://github.com/NimbleValley/train-track"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-blue-600 hover:underline"
+        >
+          GitHub
+        </a>
+      </footer>
+    </div>
   );
 }
